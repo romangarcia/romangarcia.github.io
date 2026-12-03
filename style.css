@@ -47,30 +47,28 @@ body {
   font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
   letter-spacing: 0.08em;
 }
-.ball-x {
+.hero.live { touch-action: none; }
+.ball, .paddle {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 70%;
-  width: 14px;
-  animation: ball-x 20s linear infinite alternate;
-}
-.ball {
-  position: absolute;
-  top: 30%;
-  width: 14px;
-  height: 14px;
   background: #fff;
   box-shadow: 0 0 12px rgb(255 255 255 / 0.8);
-  animation: ball-y 9s linear infinite alternate;
 }
-.ball-x:hover, .ball-x:hover .ball { animation-play-state: paused; }
+.ball { left: 70%; top: 30%; width: 14px; height: 14px; }
+.live .ball { left: 0; top: 0; }
 .ball:hover, .ball:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-@keyframes ball-x { from { left: 0; } to { left: calc(100% - 14px); } }
-@keyframes ball-y { from { top: 0; } to { top: calc(100% - 14px); } }
-@media (prefers-reduced-motion: reduce) {
-  .ball-x, .ball { animation: none; }
+.paddle { right: 16px; top: 0; width: 10px; height: 80px; pointer-events: none; }
+.paddle, .rally { visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0.2s; }
+.playing .paddle, .playing .rally { visibility: visible; opacity: 1; }
+.rally {
+  position: absolute;
+  right: 40px;
+  top: 14px;
+  color: rgb(255 255 255 / 0.75);
+  font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-decoration: none;
 }
+.rally:hover, .rally:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
 main {
   position: relative;
   max-width: 640px;

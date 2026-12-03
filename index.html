@@ -43,7 +43,9 @@
         <text x="40" y="380">R. GARCIA · SYSTEM SKETCH · REV 2026</text>
       </g>
     </svg>
-    <div class="ball-x"><a class="ball" href="pong/" title="Play Pong" aria-label="Play Pong"></a></div>
+    <a class="ball" href="pong/" title="Play Pong" aria-label="Play Pong"></a>
+    <div class="paddle" aria-hidden="true"></div>
+    <a class="rally" href="pong/">RALLY 0 · FULL GAME →</a>
   </div>
   <main>
     <img class="avatar" src="https://github.com/romangarcia.png" alt="Roman Garcia">
@@ -119,6 +121,71 @@
       });
     }
     document.getElementById(location.hash.slice(1))?.showModal?.();
+
+    const hero = document.querySelector(".hero");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const ball = hero.querySelector(".ball");
+      const paddle = hero.querySelector(".paddle");
+      const rally = hero.querySelector(".rally");
+      const size = 14, paddleHeight = 80, paddleInset = 16 + 10;
+      const idleSpeed = 60, playSpeed = 300, maxSpeed = 600;
+      let x = ball.offsetLeft, y = ball.offsetTop, vx = 0, vy = 0;
+      let paddleY = 0, hits = 0, playing = false, last;
+
+      const launch = (speed, angle) => { vx = speed * Math.cos(angle); vy = speed * Math.sin(angle); };
+      const rescale = speed => { const k = speed / Math.hypot(vx, vy); vx *= k; vy *= k; };
+      const score = n => { hits = n; rally.textContent = `RALLY ${n} · FULL GAME →`; };
+
+      launch(idleSpeed, 0.6);
+      hero.classList.add("live");
+
+      hero.addEventListener("pointermove", e => {
+        const top = hero.getBoundingClientRect().top;
+        paddleY = Math.min(Math.max(e.clientY - top - paddleHeight / 2, 0), hero.clientHeight - paddleHeight);
+        paddle.style.transform = `translateY(${paddleY}px)`;
+        if (!playing) {
+          playing = true;
+          hero.classList.add("playing");
+          rescale(playSpeed);
+        }
+      });
+      hero.addEventListener("pointerleave", e => {
+        if (e.pointerType !== "mouse") return;
+        playing = false;
+        hero.classList.remove("playing");
+        rescale(idleSpeed);
+        score(0);
+      });
+
+      const step = t => {
+        const dt = Math.min((t - (last ?? t)) / 1000, 0.05);
+        last = t;
+        const right = hero.clientWidth - size, bottom = hero.clientHeight - size;
+        const wall = right - paddleInset;
+        const prevX = x;
+        x += vx * dt;
+        y += vy * dt;
+        if (y < 0) { y = 0; vy = Math.abs(vy); }
+        if (y > bottom) { y = bottom; vy = -Math.abs(vy); }
+        if (x < 0) { x = 0; vx = Math.abs(vx); }
+        if (!playing && x > right) { x = right; vx = -Math.abs(vx); }
+        if (playing && prevX <= wall && x > wall && y + size > paddleY && y < paddleY + paddleHeight) {
+          const offset = Math.max(-1, Math.min(1, (y + size / 2 - paddleY - paddleHeight / 2) / (paddleHeight / 2)));
+          x = wall;
+          launch(Math.min(Math.hypot(vx, vy) * 1.08, maxSpeed), Math.PI - offset);
+          score(hits + 1);
+        }
+        if (playing && x > right) {
+          x = right * 0.2;
+          y = bottom / 2;
+          launch(playSpeed, 0.4);
+          score(0);
+        }
+        ball.style.transform = `translate(${x}px, ${y}px)`;
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
   </script>
 </body>
 </html>
