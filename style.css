@@ -162,3 +162,31 @@ section h2 { margin: 0 0 10px; }
 }
 @keyframes slide-in { from { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .drawer { animation: none; } }
+.lab ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.lab a:hover, .lab a:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.lab small {
+  font: 600 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.lab span { color: var(--muted); font-size: 0.95rem; }
