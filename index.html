@@ -124,14 +124,19 @@
     }
     nav a:hover, nav a:focus-visible { transform: translateY(-2px); box-shadow: 0 4px 12px rgb(0 0 0 / 0.18); }
     nav svg { width: 20px; height: 20px; fill: currentColor; }
-    .revs { margin-top: 56px; text-align: left; }
-    .revs h2, .revs th {
+    .revs, .notes { margin-top: 56px; text-align: left; }
+    section h2, .revs th {
       font: 600 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
     }
-    .revs h2 { margin: 0 0 10px; }
+    section h2 { margin: 0 0 10px; }
+    .notes ol { margin: 0; padding: 16px 20px 16px 48px; border: 1px solid var(--line); }
+    .notes li { margin-bottom: 12px; padding-left: 4px; }
+    .notes li:last-child { margin-bottom: 0; }
+    .notes li::marker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); }
+    .notes span { display: block; color: var(--muted); }
     .revs table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
     .revs th, .revs td { border: 1px solid var(--line); padding: 8px 12px; vertical-align: top; text-align: left; }
     .revs td:nth-child(-n+2) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); white-space: nowrap; }
@@ -184,6 +189,17 @@
         GitHub
       </a>
     </nav>
+    <section class="notes">
+      <h2>How I work</h2>
+      <ol>
+        <li>Tests first, clean code always.<span>TDD and clean code since my Dridco days, where I coached teams on both.</span></li>
+        <li>Simple beats clever.<span>The smallest change that solves the real problem: less code, fewer dependencies, boring tech where it fits.</span></li>
+        <li>Names say what things are.<span>No sentence-shaped names or fluent APIs; comments only where the code can't speak for itself.</span></li>
+        <li>Review in private, then in public.<span>I review my own work before it asks for anyone else's time.</span></li>
+        <li>Built to be operated.<span>Monitoring, auditing and clear failure modes ship with the feature, not after it.</span></li>
+        <li>AI in the loop, me on the hook.<span>I use AI agents for the tedious and the fuzzy, and I still own every line that ships.</span></li>
+      </ol>
+    </section>
     <section class="revs">
       <h2>Revision history</h2>
       <table>
