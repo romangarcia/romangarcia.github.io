@@ -190,3 +190,18 @@ section h2 { margin: 0 0 10px; }
   color: var(--accent);
 }
 .lab span { color: var(--muted); font-size: 0.95rem; }
+html[lang="en"] [lang="es"], html[lang="es"] [lang="en"] { display: none; }
+.rally b { font-weight: inherit; }
+.lang-toggle {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  padding: 4px 8px;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  background: transparent;
+  color: #fff;
+  font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.lang-toggle:hover, .lang-toggle:focus-visible { background: rgb(255 255 255 / 0.15); }

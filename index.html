@@ -15,6 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="https://github.com/romangarcia.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    const savedLang = (() => { try { return localStorage.getItem("lang"); } catch {} })();
+    document.documentElement.lang = savedLang || (navigator.language.startsWith("es") ? "es" : "en");
+  </script>
 </head>
 <body>
   <div class="hero">
@@ -45,13 +49,16 @@
     </svg>
     <a class="ball" href="pong/" title="Play Pong" aria-label="Play Pong"></a>
     <div class="paddle" aria-hidden="true"></div>
-    <a class="rally" href="pong/">RALLY 0 · FULL GAME →</a>
+    <a class="rally" href="pong/">RALLY <b>0</b> · <span lang="en">FULL GAME →</span><span lang="es">JUEGO COMPLETO →</span></a>
+    <button class="lang-toggle" title="English / Español"><span lang="en">ES</span><span lang="es">EN</span></button>
   </div>
   <main>
     <img class="avatar" src="https://github.com/romangarcia.png" alt="Roman Garcia">
     <h1>Roman Garcia</h1>
-    <p class="role">Software Engineer</p>
-    <p class="bio">Building software since 1998, from search and distributed systems to verifiable credentials. Based in Argentina.</p>
+    <p class="role" lang="en">Software Engineer</p>
+    <p class="role" lang="es">Ingeniero de Software</p>
+    <p class="bio" lang="en">Building software since 1998, from search and distributed systems to verifiable credentials. Based in Argentina.</p>
+    <p class="bio" lang="es">Hago software desde 1998: de buscadores y sistemas distribuidos a credenciales verificables. Desde Argentina.</p>
     <nav>
       <a href="https://www.linkedin.com/in/romangarciam/" rel="me">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -62,20 +69,26 @@
         GitHub
       </a>
     </nav>
-    <p class="more"><a href="#how-i-work">How I work</a> · <a href="#experience">Experience</a> · <a href="#lab">Lab</a></p>
+    <p class="more"><a href="#how-i-work"><span lang="en">How I work</span><span lang="es">Cómo trabajo</span></a> · <a href="#experience"><span lang="en">Experience</span><span lang="es">Experiencia</span></a> · <a href="#lab">Lab</a></p>
   </main>
   <dialog class="drawer" id="how-i-work" aria-labelledby="how-i-work-title">
     <div>
       <form method="dialog"><button class="close" aria-label="Close">×</button></form>
         <section class="notes">
-          <h2 id="how-i-work-title">How I work</h2>
+          <h2 id="how-i-work-title"><span lang="en">How I work</span><span lang="es">Cómo trabajo</span></h2>
           <ol>
-            <li>Tests first, clean code always.<span>TDD and clean code since my Dridco days, where I coached teams on both.</span></li>
-            <li>Simple beats clever.<span>The smallest change that solves the real problem: less code, fewer dependencies, boring tech where it fits.</span></li>
-            <li>Names say what things are.<span>No sentence-shaped names or fluent APIs; comments only where the code can't speak for itself.</span></li>
-            <li>Review in private, then in public.<span>I review my own work before it asks for anyone else's time.</span></li>
-            <li>Built to be operated.<span>Monitoring, auditing and clear failure modes ship with the feature, not after it.</span></li>
-            <li>AI in the loop, me on the hook.<span>I use AI agents for the tedious and the fuzzy, and I still own every line that ships.</span></li>
+            <li lang="en">Tests first, clean code always.<span>TDD and clean code since my Dridco days, where I coached teams on both.</span></li>
+            <li lang="es">Primero los tests, siempre código limpio.<span>TDD y código limpio desde mis años en Dridco, donde entrené equipos en ambos.</span></li>
+            <li lang="en">Simple beats clever.<span>The smallest change that solves the real problem: less code, fewer dependencies, boring tech where it fits.</span></li>
+            <li lang="es">Lo simple le gana a lo ingenioso.<span>El cambio más chico que resuelve el problema real: menos código, menos dependencias, tecnología aburrida donde encaja.</span></li>
+            <li lang="en">Names say what things are.<span>No sentence-shaped names or fluent APIs; comments only where the code can't speak for itself.</span></li>
+            <li lang="es">Los nombres dicen qué son las cosas.<span>Nada de nombres con forma de oración ni APIs fluidas; comentarios solo donde el código no se explica solo.</span></li>
+            <li lang="en">Review in private, then in public.<span>I review my own work before it asks for anyone else's time.</span></li>
+            <li lang="es">Revisión en privado, después en público.<span>Reviso mi propio trabajo antes de pedirle tiempo a otra persona.</span></li>
+            <li lang="en">Built to be operated.<span>Monitoring, auditing and clear failure modes ship with the feature, not after it.</span></li>
+            <li lang="es">Hecho para operarse.<span>Monitoreo, auditoría y fallas claras salen con la funcionalidad, no después.</span></li>
+            <li lang="en">AI in the loop, me on the hook.<span>I use AI agents for the tedious and the fuzzy, and I still own every line that ships.</span></li>
+            <li lang="es">IA en el circuito, yo como responsable.<span>Uso agentes de IA para lo tedioso y lo difuso, y sigo siendo dueño de cada línea que sale.</span></li>
           </ol>
         </section>
     </div>
@@ -84,24 +97,24 @@
     <div>
       <form method="dialog"><button class="close" aria-label="Close">×</button></form>
         <section class="revs">
-          <h2 id="experience-title">Experience</h2>
+          <h2 id="experience-title"><span lang="en">Experience</span><span lang="es">Experiencia</span></h2>
           <table>
-            <thead><tr><th>Date</th><th>Description</th></tr></thead>
+            <thead><tr><th><span lang="en">Date</span><span lang="es">Fecha</span></th><th><span lang="en">Description</span><span lang="es">Descripción</span></th></tr></thead>
             <tbody>
-              <tr><td>2023</td><td>Software Engineer · <a href="https://www.pok.tech/">POK</a><span>Proof of knowledge: verifiable credentials and skills evidence.</span></td></tr>
+              <tr><td>2023</td><td>Software Engineer · <a href="https://www.pok.tech/">POK</a><span lang="en">Proof of knowledge: verifiable credentials and skills evidence.</span><span lang="es">Proof of knowledge: credenciales verificables y evidencia de habilidades.</span></td></tr>
               <tr><td>2023–24</td><td>Software Engineer · BlockAcademy.ai</td></tr>
-              <tr><td>2022</td><td>Software Engineer · Wabi Project<span>Architecture team.</span></td></tr>
-              <tr><td>2021</td><td>Principal Engineer · <a href="https://www.elastic.co/">Elastic</a><span>Cloud Platform team.</span></td></tr>
-              <tr><td>2019</td><td>Software Engineer · <a href="https://www.elastic.co/">Elastic</a><span>Cloud Platform team.</span></td></tr>
-              <tr><td>2016</td><td>Tech Manager · <a href="https://www.fravega.com/">Frávega</a><span>Led technical staff and projects.</span></td></tr>
-              <tr><td>2014</td><td>Software Engineer · <a href="https://www.despegar.com/">Despegar.com</a><span>Risk and collection microservices on Scala, Akka, Kafka and Cassandra.</span></td></tr>
-              <tr><td>2010</td><td>Java Architect · Dridco<span>Coached TDD and clean code; code reviews and production support.</span></td></tr>
-              <tr><td>2009</td><td>Java Developer · <a href="https://www.intelligenx.com/">Intelligenx</a><span>Risk management system for Primatics Financial.</span></td></tr>
-              <tr><td>2007</td><td>Architect / Tech Lead · <a href="https://www.globant.com/">Globant</a><span>Search for DeRemate.com, then led the Battleforge.com site for Electronic Arts.</span></td></tr>
-              <tr><td>2006</td><td>Sr. Java Developer · <a href="https://www.verizon.com/business/">Verizon Business</a><span>Ticket management for telco electronic bonding.</span></td></tr>
-              <tr><td>2004</td><td>SSr. Java Developer · <a href="https://www.sony.com/en/">Sony</a><span>Logistics system for Sony Mexico, built from the ground up; later Jr. Account Manager for outsourced teams.</span></td></tr>
-              <tr><td>2003</td><td>Java Developer · <a href="https://global.toyota/en/">Toyota</a><span>Billing system refactors and automated invoicing on Oracle PL/SQL and Crystal Reports.</span></td></tr>
-              <tr><td>2001</td><td>Visual Basic Developer · Grupo Roma<span>Intranet integrations with ASP, Visual Basic 6 and SQL Server.</span></td></tr>
+              <tr><td>2022</td><td>Software Engineer · Wabi Project<span lang="en">Architecture team.</span><span lang="es">Equipo de Arquitectura.</span></td></tr>
+              <tr><td>2021</td><td>Principal Engineer · <a href="https://www.elastic.co/">Elastic</a><span lang="en">Cloud Platform team.</span><span lang="es">Equipo de Cloud Platform.</span></td></tr>
+              <tr><td>2019</td><td>Software Engineer · <a href="https://www.elastic.co/">Elastic</a><span lang="en">Cloud Platform team.</span><span lang="es">Equipo de Cloud Platform.</span></td></tr>
+              <tr><td>2016</td><td>Tech Manager · <a href="https://www.fravega.com/">Frávega</a><span lang="en">Led technical staff and projects.</span><span lang="es">Lideré equipos técnicos y proyectos.</span></td></tr>
+              <tr><td>2014</td><td>Software Engineer · <a href="https://www.despegar.com/">Despegar.com</a><span lang="en">Risk and collection microservices on Scala, Akka, Kafka and Cassandra.</span><span lang="es">Microservicios de riesgo y cobranzas con Scala, Akka, Kafka y Cassandra.</span></td></tr>
+              <tr><td>2010</td><td>Java Architect · Dridco<span lang="en">Coached TDD and clean code; code reviews and production support.</span><span lang="es">Coaching de TDD y código limpio; code reviews y soporte de producción.</span></td></tr>
+              <tr><td>2009</td><td>Java Developer · <a href="https://www.intelligenx.com/">Intelligenx</a><span lang="en">Risk management system for Primatics Financial.</span><span lang="es">Sistema de gestión de riesgo para Primatics Financial.</span></td></tr>
+              <tr><td>2007</td><td>Architect / Tech Lead · <a href="https://www.globant.com/">Globant</a><span lang="en">Search for DeRemate.com, then led the Battleforge.com site for Electronic Arts.</span><span lang="es">Búsqueda para DeRemate.com; después lideré el sitio Battleforge.com para Electronic Arts.</span></td></tr>
+              <tr><td>2006</td><td>Sr. Java Developer · <a href="https://www.verizon.com/business/">Verizon Business</a><span lang="en">Ticket management for telco electronic bonding.</span><span lang="es">Gestión de tickets para electronic bonding de telcos.</span></td></tr>
+              <tr><td>2004</td><td>SSr. Java Developer · <a href="https://www.sony.com/en/">Sony</a><span lang="en">Logistics system for Sony Mexico, built from the ground up; later Jr. Account Manager for outsourced teams.</span><span lang="es">Sistema de logística para Sony México, construido desde cero; después Jr. Account Manager de equipos tercerizados.</span></td></tr>
+              <tr><td>2003</td><td>Java Developer · <a href="https://global.toyota/en/">Toyota</a><span lang="en">Billing system refactors and automated invoicing on Oracle PL/SQL and Crystal Reports.</span><span lang="es">Refactors del sistema de facturación y facturación automática con Oracle PL/SQL y Crystal Reports.</span></td></tr>
+              <tr><td>2001</td><td>Visual Basic Developer · Grupo Roma<span lang="en">Intranet integrations with ASP, Visual Basic 6 and SQL Server.</span><span lang="es">Integraciones de intranet con ASP, Visual Basic 6 y SQL Server.</span></td></tr>
               <tr><td>1998</td><td>IT Intern · <a href="https://www.danone.com/">Danone</a></td></tr>
             </tbody>
           </table>
@@ -114,14 +127,14 @@
         <section class="lab">
           <h2 id="lab-title">Lab</h2>
           <ul>
-            <li><a href="pong/"><small>2024 · Unity · WebGL</small><strong>Pong</strong><span>My second Pong, built in Unity and playable right here in the browser.</span></a></li>
-            <li><a href="https://github.com/romangarcia/cartilla_osdepym"><small>2022 · Scala</small><strong>Cartilla crawler</strong><span>Crawls an online directory of caregivers and turns it into a simple CSV.</span></a></li>
-            <li><a href="https://github.com/romangarcia/json4k-core"><small>2022 · Kotlin</small><strong>json4k</strong><span>A JSON standard library for Kotlin, inspired by json4s.</span></a></li>
-            <li><a href="https://github.com/romangarcia/sistema_riego"><small>2020 · Arduino · C++</small><strong>Sistema de riego</strong><span>A garden irrigation system controlled by an Arduino.</span></a></li>
-            <li><a href="https://github.com/romangarcia/imaxnews-webtask"><small>2018 · JavaScript</small><strong>IMAX ticket watcher</strong><span>A webtask that pings a Telegram bot when a movie's ticket page changes, so you get the good seats.</span></a></li>
-            <li><a href="https://github.com/romangarcia/scalatron-untron"><small>2016 · Scala</small><strong>Scalatron bot</strong><span>A bot for the Scalatron AI game that switches between hunter, paranoid and claustrophobic modes.</span></a></li>
-            <li><a href="https://github.com/romangarcia/fixturate"><small>2013 · Scala</small><strong>Fixturate</strong><span>Reusable test fixtures in a plain text format: Rails-style fixtures without the YAML.</span></a></li>
-            <li><a href="https://github.com/romangarcia/zk-jmx-dashboard"><small>2012 · Scala</small><strong>JMX dashboard</strong><span>A real-time JMX dashboard to monitor Sensei, Kafka and Zookeeper.</span></a></li>
+            <li><a href="pong/"><small>2024 · Unity · WebGL</small><strong>Pong</strong><span lang="en">My second Pong, built in Unity and playable right here in the browser.</span><span lang="es">Mi segundo Pong, hecho en Unity y jugable acá mismo en el navegador.</span></a></li>
+            <li><a href="https://github.com/romangarcia/cartilla_osdepym"><small>2022 · Scala</small><strong>Cartilla crawler</strong><span lang="en">Crawls an online directory of caregivers and turns it into a simple CSV.</span><span lang="es">Recorre un directorio online de cuidadores y lo convierte en un CSV simple.</span></a></li>
+            <li><a href="https://github.com/romangarcia/json4k-core"><small>2022 · Kotlin</small><strong>json4k</strong><span lang="en">A JSON standard library for Kotlin, inspired by json4s.</span><span lang="es">Una biblioteca estándar de JSON para Kotlin, inspirada en json4s.</span></a></li>
+            <li><a href="https://github.com/romangarcia/sistema_riego"><small>2020 · Arduino · C++</small><strong>Sistema de riego</strong><span lang="en">A garden irrigation system controlled by an Arduino.</span><span lang="es">Un sistema de riego para el jardín controlado por un Arduino.</span></a></li>
+            <li><a href="https://github.com/romangarcia/imaxnews-webtask"><small>2018 · JavaScript</small><strong>IMAX ticket watcher</strong><span lang="en">A webtask that pings a Telegram bot when a movie's ticket page changes, so you get the good seats.</span><span lang="es">Un webtask que avisa por un bot de Telegram cuando cambia la página de entradas de una película, para conseguir los mejores asientos.</span></a></li>
+            <li><a href="https://github.com/romangarcia/scalatron-untron"><small>2016 · Scala</small><strong>Scalatron bot</strong><span lang="en">A bot for the Scalatron AI game that switches between hunter, paranoid and claustrophobic modes.</span><span lang="es">Un bot para el juego de IA Scalatron que alterna entre modos cazador, paranoico y claustrofóbico.</span></a></li>
+            <li><a href="https://github.com/romangarcia/fixturate"><small>2013 · Scala</small><strong>Fixturate</strong><span lang="en">Reusable test fixtures in a plain text format: Rails-style fixtures without the YAML.</span><span lang="es">Fixtures de test reutilizables en texto plano: como los de Rails, pero sin YAML.</span></a></li>
+            <li><a href="https://github.com/romangarcia/zk-jmx-dashboard"><small>2012 · Scala</small><strong>JMX dashboard</strong><span lang="en">A real-time JMX dashboard to monitor Sensei, Kafka and Zookeeper.</span><span lang="es">Un dashboard JMX en tiempo real para monitorear Sensei, Kafka y Zookeeper.</span></a></li>
           </ul>
         </section>
     </div>
@@ -140,6 +153,12 @@
     }
     document.getElementById(location.hash.slice(1))?.showModal?.();
 
+    document.querySelector(".lang-toggle").addEventListener("click", () => {
+      const lang = document.documentElement.lang === "es" ? "en" : "es";
+      document.documentElement.lang = lang;
+      try { localStorage.setItem("lang", lang); } catch {}
+    });
+
     const hero = document.querySelector(".hero");
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const ball = hero.querySelector(".ball");
@@ -152,7 +171,7 @@
 
       const launch = (speed, angle) => { vx = speed * Math.cos(angle); vy = speed * Math.sin(angle); };
       const rescale = speed => { const k = speed / Math.hypot(vx, vy); vx *= k; vy *= k; };
-      const score = n => { hits = n; rally.textContent = `RALLY ${n} · FULL GAME →`; };
+      const score = n => { hits = n; rally.querySelector("b").textContent = n; };
 
       launch(idleSpeed, 0.6);
       hero.classList.add("live");
