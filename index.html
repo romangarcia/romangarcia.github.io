@@ -4,7 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roman Garcia</title>
-  <meta name="description" content="Roman Garcia — Software Engineer">
+  <meta name="description" content="Software Architect. 20 years designing and building software, from search and distributed systems to verifiable credentials.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://romangarcia.dev.ar/">
+  <meta property="og:title" content="Roman Garcia — Software Architect">
+  <meta property="og:description" content="20 years designing and building software, from search and distributed systems to verifiable credentials.">
+  <meta property="og:image" content="https://romangarcia.dev.ar/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="https://github.com/romangarcia.png">
   <style>
     :root {
@@ -13,6 +21,7 @@
       --text: #1b1e28;
       --muted: #5b6275;
       --accent: #3b5bdb;
+      --line: #c9d3ea;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -21,6 +30,7 @@
         --text: #e9ecf5;
         --muted: #9aa3b8;
         --accent: #91a7ff;
+        --line: #2a3350;
       }
     }
     * { box-sizing: border-box; }
@@ -114,6 +124,18 @@
     }
     nav a:hover, nav a:focus-visible { transform: translateY(-2px); box-shadow: 0 4px 12px rgb(0 0 0 / 0.18); }
     nav svg { width: 20px; height: 20px; fill: currentColor; }
+    .revs { margin-top: 56px; text-align: left; }
+    .revs h2, .revs th {
+      font: 600 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .revs h2 { margin: 0 0 10px; }
+    .revs table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    .revs th, .revs td { border: 1px solid var(--line); padding: 8px 12px; vertical-align: top; text-align: left; }
+    .revs td:nth-child(-n+2) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); }
+    .revs td span { display: block; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -148,8 +170,8 @@
   <main>
     <img class="avatar" src="https://github.com/romangarcia.png" alt="Roman Garcia">
     <h1>Roman Garcia</h1>
-    <p class="role">Software Engineer</p>
-    <p class="bio">I build reliable software and the teams and tooling around it. Based in Argentina.</p>
+    <p class="role">Software Architect</p>
+    <p class="bio">20 years designing and building software, from search and distributed systems to verifiable credentials. Based in Argentina.</p>
     <nav>
       <a href="https://www.linkedin.com/in/romangarciam/" rel="me">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -160,6 +182,23 @@
         GitHub
       </a>
     </nav>
+    <section class="revs">
+      <h2>Revision history</h2>
+      <table>
+        <thead><tr><th>Rev</th><th>Date</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>I</td><td>2023</td><td>Software Architect · POK / BlockAcademy.ai<span>Proof of knowledge: verifiable credentials and skills evidence.</span></td></tr>
+          <tr><td>H</td><td>2022</td><td>Software Architect · Wabi Project</td></tr>
+          <tr><td>G</td><td>2019</td><td>Senior, then Principal Software Engineer · Elastic</td></tr>
+          <tr><td>F</td><td>2016</td><td>Tech Manager · Frávega<span>Led technical staff and projects.</span></td></tr>
+          <tr><td>E</td><td>2014</td><td>Software Architect · Despegar.com<span>Risk and collection microservices on Scala, Akka, Kafka and Cassandra.</span></td></tr>
+          <tr><td>D</td><td>2010</td><td>Java Architect · Dridco<span>Coached TDD and clean code; code reviews and production support.</span></td></tr>
+          <tr><td>C</td><td>2009</td><td>Java Developer · Intelligenx<span>Risk management system for Primatics Financial.</span></td></tr>
+          <tr><td>B</td><td>2007</td><td>Architect / Tech Lead · Globant<span>Search for DeRemate.com, then led the Battleforge.com site for Electronic Arts.</span></td></tr>
+          <tr><td>A</td><td>2006</td><td>Sr. Java Developer · Verizon Business<span>Ticket management for telco electronic bonding.</span></td></tr>
+        </tbody>
+      </table>
+    </section>
   </main>
 </body>
 </html>
