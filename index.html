@@ -13,7 +13,6 @@
       --text: #1b1e28;
       --muted: #5b6275;
       --accent: #3b5bdb;
-      --hero: linear-gradient(135deg, #3b5bdb 0%, #7048e8 50%, #e64980 100%);
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -33,11 +32,54 @@
       font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     .hero {
+      position: relative;
       height: 42vh;
       min-height: 220px;
-      background: var(--hero);
+      overflow: hidden;
+      background-color: #0d3b7a;
+      background-image:
+        linear-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.14) 1px, transparent 1px),
+        linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+      background-position: center;
+    }
+    .hero svg { display: block; width: 100%; height: 100%; }
+    .hero g { fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 1.5; }
+    .hero .dash { stroke-dasharray: 6 6; }
+    .hero text {
+      fill: rgb(255 255 255 / 0.6);
+      stroke: none;
+      font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.08em;
+    }
+    .ball-x {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 70%;
+      width: 14px;
+      animation: ball-x 20s linear infinite alternate;
+    }
+    .ball {
+      position: absolute;
+      top: 30%;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      box-shadow: 0 0 12px rgb(255 255 255 / 0.8);
+      animation: ball-y 9s linear infinite alternate;
+    }
+    .ball-x:hover, .ball-x:hover .ball { animation-play-state: paused; }
+    .ball:hover, .ball:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    @keyframes ball-x { from { left: 0; } to { left: calc(100% - 14px); } }
+    @keyframes ball-y { from { top: 0; } to { top: calc(100% - 14px); } }
+    @media (prefers-reduced-motion: reduce) {
+      .ball-x, .ball { animation: none; }
     }
     main {
+      position: relative;
       max-width: 640px;
       margin: -88px auto 0;
       padding: 0 16px 48px;
@@ -75,7 +117,34 @@
   </style>
 </head>
 <body>
-  <div class="hero" role="presentation"></div>
+  <div class="hero">
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0L10 5L0 10" fill="none" stroke="rgb(255 255 255 / 0.6)" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <g>
+        <path d="M90 40H240M90 34V46M240 34V46"/>
+        <rect x="90" y="70" width="150" height="70" rx="4"/>
+        <rect x="90" y="230" width="150" height="70" rx="4"/>
+        <rect x="380" y="150" width="170" height="60" rx="4"/>
+        <path d="M414 150V210M448 150V210M482 150V210M516 150V210"/>
+        <rect x="700" y="60" width="150" height="70" rx="4"/>
+        <path d="M960 80V160A50 14 0 0 0 1060 160V80"/>
+        <ellipse cx="1010" cy="80" rx="50" ry="14"/>
+        <rect x="930" y="250" width="160" height="70" rx="4"/>
+        <path d="M240 105H310V170H380" marker-end="url(#arrow)"/>
+        <path d="M240 265H310V190H380" marker-end="url(#arrow)"/>
+        <path d="M550 180H620V95H700" marker-end="url(#arrow)"/>
+        <path d="M850 95H960" marker-end="url(#arrow)"/>
+        <path class="dash" d="M775 130V285H930" marker-end="url(#arrow)"/>
+        <text x="145" y="30">150</text>
+        <text x="40" y="380">R. GARCIA · SYSTEM SKETCH · REV 2026</text>
+      </g>
+    </svg>
+    <div class="ball-x"><a class="ball" href="pong/" title="Play Pong" aria-label="Play Pong"></a></div>
+  </div>
   <main>
     <img class="avatar" src="https://github.com/romangarcia.png" alt="Roman Garcia">
     <h1>Roman Garcia</h1>
