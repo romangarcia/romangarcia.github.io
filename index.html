@@ -14,131 +14,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="https://github.com/romangarcia.png">
-  <style>
-    :root {
-      --bg: #f6f7fb;
-      --card: #ffffff;
-      --text: #1b1e28;
-      --muted: #5b6275;
-      --accent: #3b5bdb;
-      --line: #c9d3ea;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1117;
-        --card: #181b24;
-        --text: #e9ecf5;
-        --muted: #9aa3b8;
-        --accent: #91a7ff;
-        --line: #2a3350;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg);
-      color: var(--text);
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    .hero {
-      position: relative;
-      height: 42vh;
-      min-height: 220px;
-      overflow: hidden;
-      background-color: #0d3b7a;
-      background-image:
-        linear-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(255 255 255 / 0.14) 1px, transparent 1px),
-        linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
-      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
-      background-position: center;
-    }
-    .hero svg { display: block; width: 100%; height: 100%; }
-    .hero g { fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 1.5; }
-    .hero .dash { stroke-dasharray: 6 6; }
-    .hero text {
-      fill: rgb(255 255 255 / 0.6);
-      stroke: none;
-      font: 13px ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.08em;
-    }
-    .ball-x {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 70%;
-      width: 14px;
-      animation: ball-x 20s linear infinite alternate;
-    }
-    .ball {
-      position: absolute;
-      top: 30%;
-      width: 14px;
-      height: 14px;
-      background: #fff;
-      box-shadow: 0 0 12px rgb(255 255 255 / 0.8);
-      animation: ball-y 9s linear infinite alternate;
-    }
-    .ball-x:hover, .ball-x:hover .ball { animation-play-state: paused; }
-    .ball:hover, .ball:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-    @keyframes ball-x { from { left: 0; } to { left: calc(100% - 14px); } }
-    @keyframes ball-y { from { top: 0; } to { top: calc(100% - 14px); } }
-    @media (prefers-reduced-motion: reduce) {
-      .ball-x, .ball { animation: none; }
-    }
-    main {
-      position: relative;
-      max-width: 640px;
-      margin: -88px auto 0;
-      padding: 0 16px 48px;
-      text-align: center;
-    }
-    .avatar {
-      display: block;
-      margin: 0 auto;
-      width: 176px;
-      height: 176px;
-      border-radius: 50%;
-      border: 6px solid var(--bg);
-      background: var(--card);
-      object-fit: cover;
-    }
-    h1 { margin: 16px 0 4px; font-size: 2.25rem; letter-spacing: -0.02em; }
-    .role { margin: 0; color: var(--accent); font-weight: 600; }
-    .bio { margin: 20px auto 28px; color: var(--muted); max-width: 52ch; }
-    nav { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 500;
-      box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    nav a:hover, nav a:focus-visible { transform: translateY(-2px); box-shadow: 0 4px 12px rgb(0 0 0 / 0.18); }
-    nav svg { width: 20px; height: 20px; fill: currentColor; }
-    .revs { margin-top: 56px; text-align: left; }
-    .revs h2, .revs th {
-      font: 600 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .revs h2 { margin: 0 0 10px; }
-    .revs table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-    .revs th, .revs td { border: 1px solid var(--line); padding: 8px 12px; vertical-align: top; text-align: left; }
-    .revs td:nth-child(-n+2) { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); white-space: nowrap; }
-    .revs td span { display: block; color: var(--muted); }
-    .revs td a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
-    .revs td a:hover { color: var(--accent); text-decoration-color: currentColor; }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="hero">
@@ -184,29 +60,65 @@
         GitHub
       </a>
     </nav>
-    <section class="revs">
-      <h2>Revision history</h2>
-      <table>
-        <thead><tr><th>Rev</th><th>Date</th><th>Description</th></tr></thead>
-        <tbody>
-          <tr><td>O</td><td>2023</td><td>Software Engineer · <a href="https://www.pok.tech/">POK</a><span>Proof of knowledge: verifiable credentials and skills evidence.</span></td></tr>
-          <tr><td>N</td><td>2023–24</td><td>Software Engineer · BlockAcademy.ai</td></tr>
-          <tr><td>M</td><td>2022</td><td>Software Engineer · Wabi Project<span>Architecture team.</span></td></tr>
-          <tr><td>L</td><td>2021</td><td>Principal Engineer · <a href="https://www.elastic.co/">Elastic</a><span>Cloud Platform team.</span></td></tr>
-          <tr><td>K</td><td>2019</td><td>Software Engineer · <a href="https://www.elastic.co/">Elastic</a><span>Cloud Platform team.</span></td></tr>
-          <tr><td>J</td><td>2016</td><td>Tech Manager · <a href="https://www.fravega.com/">Frávega</a><span>Led technical staff and projects.</span></td></tr>
-          <tr><td>I</td><td>2014</td><td>Software Engineer · <a href="https://www.despegar.com/">Despegar.com</a><span>Risk and collection microservices on Scala, Akka, Kafka and Cassandra.</span></td></tr>
-          <tr><td>H</td><td>2010</td><td>Java Architect · Dridco<span>Coached TDD and clean code; code reviews and production support.</span></td></tr>
-          <tr><td>G</td><td>2009</td><td>Java Developer · <a href="https://www.intelligenx.com/">Intelligenx</a><span>Risk management system for Primatics Financial.</span></td></tr>
-          <tr><td>F</td><td>2007</td><td>Architect / Tech Lead · <a href="https://www.globant.com/">Globant</a><span>Search for DeRemate.com, then led the Battleforge.com site for Electronic Arts.</span></td></tr>
-          <tr><td>E</td><td>2006</td><td>Sr. Java Developer · <a href="https://www.verizon.com/business/">Verizon Business</a><span>Ticket management for telco electronic bonding.</span></td></tr>
-          <tr><td>D</td><td>2004</td><td>SSr. Java Developer · <a href="https://www.sony.com/en/">Sony</a><span>Logistics system for Sony Mexico, built from the ground up; later Jr. Account Manager for outsourced teams.</span></td></tr>
-          <tr><td>C</td><td>2003</td><td>Java Developer · <a href="https://global.toyota/en/">Toyota</a><span>Billing system refactors and automated invoicing on Oracle PL/SQL and Crystal Reports.</span></td></tr>
-          <tr><td>B</td><td>2001</td><td>Visual Basic Developer · Grupo Roma<span>Intranet integrations with ASP, Visual Basic 6 and SQL Server.</span></td></tr>
-          <tr><td>A</td><td>1998</td><td>IT Intern · <a href="https://www.danone.com/">Danone</a></td></tr>
-        </tbody>
-      </table>
-    </section>
+    <p class="more"><a href="#how-i-work">How I work</a> · <a href="#experience">Experience</a></p>
   </main>
+  <dialog class="drawer" id="how-i-work" aria-labelledby="how-i-work-title">
+    <div>
+      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+        <section class="notes">
+          <h2 id="how-i-work-title">How I work</h2>
+          <ol>
+            <li>Tests first, clean code always.<span>TDD and clean code since my Dridco days, where I coached teams on both.</span></li>
+            <li>Simple beats clever.<span>The smallest change that solves the real problem: less code, fewer dependencies, boring tech where it fits.</span></li>
+            <li>Names say what things are.<span>No sentence-shaped names or fluent APIs; comments only where the code can't speak for itself.</span></li>
+            <li>Review in private, then in public.<span>I review my own work before it asks for anyone else's time.</span></li>
+            <li>Built to be operated.<span>Monitoring, auditing and clear failure modes ship with the feature, not after it.</span></li>
+            <li>AI in the loop, me on the hook.<span>I use AI agents for the tedious and the fuzzy, and I still own every line that ships.</span></li>
+          </ol>
+        </section>
+    </div>
+  </dialog>
+  <dialog class="drawer" id="experience" aria-labelledby="experience-title">
+    <div>
+      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+        <section class="revs">
+          <h2 id="experience-title">Experience</h2>
+          <table>
+            <thead><tr><th>Date</th><th>Description</th></tr></thead>
+            <tbody>
+              <tr><td>2023</td><td>Software Engineer · <a href="https://www.pok.tech/">POK</a><span>Proof of knowledge: verifiable credentials and skills evidence.</span></td></tr>
+              <tr><td>2023–24</td><td>Software Engineer · BlockAcademy.ai</td></tr>
+              <tr><td>2022</td><td>Software Engineer · Wabi Project<span>Architecture team.</span></td></tr>
+              <tr><td>2021</td><td>Principal Engineer · <a href="https://www.elastic.co/">Elastic</a><span>Cloud Platform team.</span></td></tr>
+              <tr><td>2019</td><td>Software Engineer · <a href="https://www.elastic.co/">Elastic</a><span>Cloud Platform team.</span></td></tr>
+              <tr><td>2016</td><td>Tech Manager · <a href="https://www.fravega.com/">Frávega</a><span>Led technical staff and projects.</span></td></tr>
+              <tr><td>2014</td><td>Software Engineer · <a href="https://www.despegar.com/">Despegar.com</a><span>Risk and collection microservices on Scala, Akka, Kafka and Cassandra.</span></td></tr>
+              <tr><td>2010</td><td>Java Architect · Dridco<span>Coached TDD and clean code; code reviews and production support.</span></td></tr>
+              <tr><td>2009</td><td>Java Developer · <a href="https://www.intelligenx.com/">Intelligenx</a><span>Risk management system for Primatics Financial.</span></td></tr>
+              <tr><td>2007</td><td>Architect / Tech Lead · <a href="https://www.globant.com/">Globant</a><span>Search for DeRemate.com, then led the Battleforge.com site for Electronic Arts.</span></td></tr>
+              <tr><td>2006</td><td>Sr. Java Developer · <a href="https://www.verizon.com/business/">Verizon Business</a><span>Ticket management for telco electronic bonding.</span></td></tr>
+              <tr><td>2004</td><td>SSr. Java Developer · <a href="https://www.sony.com/en/">Sony</a><span>Logistics system for Sony Mexico, built from the ground up; later Jr. Account Manager for outsourced teams.</span></td></tr>
+              <tr><td>2003</td><td>Java Developer · <a href="https://global.toyota/en/">Toyota</a><span>Billing system refactors and automated invoicing on Oracle PL/SQL and Crystal Reports.</span></td></tr>
+              <tr><td>2001</td><td>Visual Basic Developer · Grupo Roma<span>Intranet integrations with ASP, Visual Basic 6 and SQL Server.</span></td></tr>
+              <tr><td>1998</td><td>IT Intern · <a href="https://www.danone.com/">Danone</a></td></tr>
+            </tbody>
+          </table>
+        </section>
+    </div>
+  </dialog>
+  <script>
+    for (const d of document.querySelectorAll("dialog")) {
+      d.addEventListener("click", e => { if (e.target === d) d.close(); });
+      d.addEventListener("close", () => history.replaceState(null, "", location.pathname));
+    }
+    for (const a of document.querySelectorAll('a[href^="#"]')) {
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        document.querySelector(a.hash).showModal();
+        history.replaceState(null, "", a.hash);
+      });
+    }
+    document.getElementById(location.hash.slice(1))?.showModal?.();
+  </script>
 </body>
 </html>
