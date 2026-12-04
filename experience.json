@@ -1,0 +1,138 @@
+[
+  {
+    "from": 2023,
+    "title": "Software Engineer",
+    "company": "POK",
+    "url": "https://www.pok.tech/",
+    "summary": {
+      "en": "Proof of knowledge: verifiable credentials and skills evidence.",
+      "es": "Proof of knowledge: credenciales verificables y evidencia de habilidades."
+    },
+    "projects": [
+      "LTI",
+      { "en": "Massive issuance", "es": "Emisión masiva" },
+      "Developer Experience",
+      { "en": "Tooling", "es": "Herramientas" },
+      "CI/CD",
+      { "en": "Testing automation", "es": "Automatización de tests" }
+    ],
+    "stack": ["TypeScript", "Go", "AWS", "Lambda", "DynamoDB", "ECS", "Docker", "Auth0", "GitHub"]
+  },
+  {
+    "from": 2023,
+    "to": 2024,
+    "title": "Software Engineer",
+    "company": "BlockAcademy.ai"
+  },
+  {
+    "from": 2022,
+    "title": "Software Engineer",
+    "company": "Wabi Project",
+    "summary": { "en": "Architecture team.", "es": "Equipo de Arquitectura." }
+  },
+  {
+    "from": 2021,
+    "title": "Principal Engineer",
+    "company": "Elastic",
+    "url": "https://www.elastic.co/",
+    "summary": { "en": "Cloud Platform team.", "es": "Equipo de Cloud Platform." }
+  },
+  {
+    "from": 2019,
+    "title": "Software Engineer",
+    "company": "Elastic",
+    "url": "https://www.elastic.co/",
+    "summary": { "en": "Cloud Platform team.", "es": "Equipo de Cloud Platform." }
+  },
+  {
+    "from": 2016,
+    "title": "Tech Manager",
+    "company": "Frávega",
+    "url": "https://www.fravega.com/",
+    "summary": { "en": "Led technical staff and projects.", "es": "Lideré equipos técnicos y proyectos." }
+  },
+  {
+    "from": 2014,
+    "title": "Software Engineer",
+    "company": "Despegar.com",
+    "url": "https://www.despegar.com/",
+    "summary": {
+      "en": "Risk and collection microservices on Scala, Akka, Kafka and Cassandra.",
+      "es": "Microservicios de riesgo y cobranzas con Scala, Akka, Kafka y Cassandra."
+    }
+  },
+  {
+    "from": 2010,
+    "title": "Java Architect",
+    "company": "Dridco",
+    "summary": {
+      "en": "Coached TDD and clean code; code reviews and production support.",
+      "es": "Coaching de TDD y código limpio; code reviews y soporte de producción."
+    }
+  },
+  {
+    "from": 2009,
+    "title": "Java Developer",
+    "company": "Intelligenx",
+    "url": "https://www.intelligenx.com/",
+    "summary": {
+      "en": "Risk management system for Primatics Financial.",
+      "es": "Sistema de gestión de riesgo para Primatics Financial."
+    }
+  },
+  {
+    "from": 2007,
+    "title": "Architect / Tech Lead",
+    "company": "Globant",
+    "url": "https://www.globant.com/",
+    "summary": {
+      "en": "Search for DeRemate.com, then led the Battleforge.com site for Electronic Arts.",
+      "es": "Búsqueda para DeRemate.com; después lideré el sitio Battleforge.com para Electronic Arts."
+    }
+  },
+  {
+    "from": 2006,
+    "title": "Sr. Java Developer",
+    "company": "Verizon Business",
+    "url": "https://www.verizon.com/business/",
+    "summary": {
+      "en": "Ticket management for telco electronic bonding.",
+      "es": "Gestión de tickets para electronic bonding de telcos."
+    }
+  },
+  {
+    "from": 2004,
+    "title": "SSr. Java Developer",
+    "company": "Sony",
+    "url": "https://www.sony.com/en/",
+    "summary": {
+      "en": "Logistics system for Sony Mexico, built from the ground up; later Jr. Account Manager for outsourced teams.",
+      "es": "Sistema de logística para Sony México, construido desde cero; después Jr. Account Manager de equipos tercerizados."
+    }
+  },
+  {
+    "from": 2003,
+    "title": "Java Developer",
+    "company": "Toyota",
+    "url": "https://global.toyota/en/",
+    "summary": {
+      "en": "Billing system refactors and automated invoicing on Oracle PL/SQL and Crystal Reports.",
+      "es": "Refactors del sistema de facturación y facturación automática con Oracle PL/SQL y Crystal Reports."
+    }
+  },
+  {
+    "from": 2001,
+    "title": "Visual Basic Developer",
+    "company": "Grupo Roma",
+    "summary": {
+      "en": "Intranet integrations with ASP, Visual Basic 6 and SQL Server.",
+      "es": "Integraciones de intranet con ASP, Visual Basic 6 y SQL Server."
+    }
+  },
+  {
+    "from": 1998,
+    "title": "IT Intern",
+    "company": "Danone",
+    "url": "https://www.danone.com/"
+  }
+]

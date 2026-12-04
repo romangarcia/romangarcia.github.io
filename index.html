@@ -131,23 +131,7 @@
           <h2 id="experience-title"><span lang="en">Experience</span><span lang="es">Experiencia</span></h2>
           <table>
             <thead><tr><th><span lang="en">Date</span><span lang="es">Fecha</span></th><th><span lang="en">Description</span><span lang="es">Descripción</span></th></tr></thead>
-            <tbody>
-              <tr><td>2023</td><td>Software Engineer · <a href="https://www.pok.tech/">POK</a><span lang="en">Proof of knowledge: verifiable credentials and skills evidence.</span><span lang="es">Proof of knowledge: credenciales verificables y evidencia de habilidades.</span></td></tr>
-              <tr><td>2023–24</td><td>Software Engineer · BlockAcademy.ai</td></tr>
-              <tr><td>2022</td><td>Software Engineer · Wabi Project<span lang="en">Architecture team.</span><span lang="es">Equipo de Arquitectura.</span></td></tr>
-              <tr><td>2021</td><td>Principal Engineer · <a href="https://www.elastic.co/">Elastic</a><span lang="en">Cloud Platform team.</span><span lang="es">Equipo de Cloud Platform.</span></td></tr>
-              <tr><td>2019</td><td>Software Engineer · <a href="https://www.elastic.co/">Elastic</a><span lang="en">Cloud Platform team.</span><span lang="es">Equipo de Cloud Platform.</span></td></tr>
-              <tr><td>2016</td><td>Tech Manager · <a href="https://www.fravega.com/">Frávega</a><span lang="en">Led technical staff and projects.</span><span lang="es">Lideré equipos técnicos y proyectos.</span></td></tr>
-              <tr><td>2014</td><td>Software Engineer · <a href="https://www.despegar.com/">Despegar.com</a><span lang="en">Risk and collection microservices on Scala, Akka, Kafka and Cassandra.</span><span lang="es">Microservicios de riesgo y cobranzas con Scala, Akka, Kafka y Cassandra.</span></td></tr>
-              <tr><td>2010</td><td>Java Architect · Dridco<span lang="en">Coached TDD and clean code; code reviews and production support.</span><span lang="es">Coaching de TDD y código limpio; code reviews y soporte de producción.</span></td></tr>
-              <tr><td>2009</td><td>Java Developer · <a href="https://www.intelligenx.com/">Intelligenx</a><span lang="en">Risk management system for Primatics Financial.</span><span lang="es">Sistema de gestión de riesgo para Primatics Financial.</span></td></tr>
-              <tr><td>2007</td><td>Architect / Tech Lead · <a href="https://www.globant.com/">Globant</a><span lang="en">Search for DeRemate.com, then led the Battleforge.com site for Electronic Arts.</span><span lang="es">Búsqueda para DeRemate.com; después lideré el sitio Battleforge.com para Electronic Arts.</span></td></tr>
-              <tr><td>2006</td><td>Sr. Java Developer · <a href="https://www.verizon.com/business/">Verizon Business</a><span lang="en">Ticket management for telco electronic bonding.</span><span lang="es">Gestión de tickets para electronic bonding de telcos.</span></td></tr>
-              <tr><td>2004</td><td>SSr. Java Developer · <a href="https://www.sony.com/en/">Sony</a><span lang="en">Logistics system for Sony Mexico, built from the ground up; later Jr. Account Manager for outsourced teams.</span><span lang="es">Sistema de logística para Sony México, construido desde cero; después Jr. Account Manager de equipos tercerizados.</span></td></tr>
-              <tr><td>2003</td><td>Java Developer · <a href="https://global.toyota/en/">Toyota</a><span lang="en">Billing system refactors and automated invoicing on Oracle PL/SQL and Crystal Reports.</span><span lang="es">Refactors del sistema de facturación y facturación automática con Oracle PL/SQL y Crystal Reports.</span></td></tr>
-              <tr><td>2001</td><td>Visual Basic Developer · Grupo Roma<span lang="en">Intranet integrations with ASP, Visual Basic 6 and SQL Server.</span><span lang="es">Integraciones de intranet con ASP, Visual Basic 6 y SQL Server.</span></td></tr>
-              <tr><td>1998</td><td>IT Intern · <a href="https://www.danone.com/">Danone</a></td></tr>
-            </tbody>
+            <tbody></tbody>
           </table>
         </section>
     </div>
@@ -188,6 +172,26 @@
       const lang = document.documentElement.lang === "es" ? "en" : "es";
       document.documentElement.lang = lang;
       try { localStorage.setItem("lang", lang); } catch {}
+    });
+    const bilingual = v => typeof v === "string" ? `<span>${v}</span>` : `<span lang="en">${v.en}</span><span lang="es">${v.es}</span>`;
+    const icons = {
+      projects: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>',
+      stack: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5zM2 13l10 5 10-5M2 18l10 5 10-5"/></svg>',
+    };
+    const popover = (id, icon, label, body) =>
+      `<button popovertarget="${id}">${icon}${label}</button><div class="xp-pop" id="${id}" popover><h3>${label}</h3>${body}</div>`;
+    fetch("experience.json").then(r => r.json()).then(jobs => {
+      document.querySelector("#experience tbody").innerHTML = jobs.map((job, i) => {
+        const years = job.to ? `${job.from}–${String(job.to).slice(2)}` : job.from;
+        const company = job.url ? `<a href="${job.url}">${job.company}</a>` : job.company;
+        const buttons = [
+          job.projects && popover(`xp-${i}-projects`, icons.projects, bilingual({ en: "Projects", es: "Proyectos" }),
+            `<ul class="list">${job.projects.map(p => `<li>${bilingual(p)}</li>`).join("")}</ul>`),
+          job.stack && popover(`xp-${i}-stack`, icons.stack, "Stack",
+            `<ul class="chips">${job.stack.map(t => `<li>${t}</li>`).join("")}</ul>`),
+        ].filter(Boolean).join("");
+        return `<tr><td>${years}</td><td>${job.title} · ${company}${job.summary ? bilingual(job.summary) : ""}${buttons && `<div class="xp">${buttons}</div>`}</td></tr>`;
+      }).join("");
     });
 
     const hero = document.querySelector(".hero");
