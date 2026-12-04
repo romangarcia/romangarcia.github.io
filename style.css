@@ -137,7 +137,7 @@ section h2 { margin: 0 0 10px; }
 .revs table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .revs th, .revs td { border: 1px solid var(--line); padding: 8px 12px; vertical-align: top; text-align: left; }
 .revs td:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); white-space: nowrap; }
-.revs td span { display: block; color: var(--muted); }
+.revs td > span { display: block; color: var(--muted); }
 .revs td a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .revs td a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .more { margin: 24px 0 0; font: 600 0.8rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -226,3 +226,48 @@ html[lang="en"] [lang="es"], html[lang="es"] [lang="en"] { display: none; }
 .hero .node text { fill: #fff; text-anchor: middle; font-weight: 600; letter-spacing: 0.03em; opacity: 0; transition: opacity 0.2s; }
 .hero .node .sub { fill: rgb(255 255 255 / 0.8); font-size: 12px; font-weight: 400; }
 .hero .node:hover text { opacity: 1; }
+.xp { display: flex; gap: 8px; margin-top: 8px; }
+.xp button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--accent);
+  font: 600 0.7rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.xp button:hover, .xp button:focus-visible, .xp button:has(+ :popover-open) { border-color: var(--accent); }
+.xp svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.xp-pop {
+  width: min(320px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+.xp-pop h3 {
+  margin: 0 0 8px;
+  font: 600 0.75rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.xp-pop ul { margin: 0; padding: 0; list-style: none; }
+.xp-pop .list li { padding: 4px 0; border-top: 1px solid var(--line); }
+.xp-pop .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.xp-pop .chips li { padding: 2px 8px; border: 1px solid var(--line); font-size: 0.85rem; }
+@supports (position-area: bottom) {
+  .xp button:has(+ :popover-open) { anchor-name: --xp; }
+  .xp-pop {
+    position-anchor: --xp;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;
+    inset: auto;
+    margin: 6px 0;
+  }
+}
